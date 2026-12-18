@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 지현언니 덕질 결산</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Gowun Batang & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Gowun Batang"', 'serif'],
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #faf8f5;
+            color: #2c2825;
+            font-family: 'Noto Sans KR', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Gentle shake animation for empty nickname validation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Smooth page transition */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Delicate warm shadow */
+        .warm-card {
+            box-shadow: 0 12px 32px -12px rgba(44, 40, 37, 0.12);
+        }
+
+        /* Subtle photoism frame preview style */
+        .photo-slot-ratio {
+            aspect-ratio: 4 / 5;
+        }
+
+        /* Hide default file input */
+        input[type="file"] {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 antialiased selection:bg-[#e8dcd2] selection:text-[#2c2825]">
+
+    <!-- Main Container -->
+    <main class="w-full max-w-md mx-auto">
+
+        <!-- ========================================
+             STEP 1: 닉네임 입력 페이지
+             ======================================== -->
+        <section id="page-1" class="w-full animate-fade-up">
+            <div class="bg-white rounded-3xl border border-[#ece6df] warm-card p-8 sm:p-10 text-center">
+                <!-- Small Badge -->
+                <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#f5efe8] text-[#8c7a6b] text-[11px] font-bold tracking-[0.2em] mb-6">
+                    2026 RECAP
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="font-serif font-bold text-3xl sm:text-[34px] text-[#2c2825] leading-snug mb-3 break-keep">
+                    지현언니<br>덕질 결산
+                </h1>
+                <p class="text-xs sm:text-sm text-[#8a817a] font-light leading-relaxed mb-9">
+                    올 한 해 가장 빛났던 6가지 순간을 담아<br>나만의 결산 포스터를 만들어 보세요.
+                </p>
+
+                <!-- Nickname Input -->
+                <div class="text-left mb-6">
+                    <label for="nickname-input" class="block text-xs font-medium text-[#6f665f] mb-2 pl-1">
+                        나의 닉네임
+                    </label>
+                    <input
+                        type="text"
+                        id="nickname-input"
+                        maxlength="16"
+                        placeholder="예: 지현바라기"
+                        class="w-full px-4 py-3.5 rounded-2xl bg-[#faf8f5] border border-[#e6dfd7] text-sm text-[#2c2825] placeholder-[#b5aba3] focus:outline-none focus:border-[#b59f90] focus:ring-2 focus:ring-[#b59f90]/20 transition"
+                    />
+                    <p id="nickname-error" class="text-[11px] text-[#c86b6b] mt-1.5 pl-1 hidden">
+                        닉네임을 입력해 주세요!
+                    </p>
+                </div>
+
+                <!-- Next Button -->
+                <button
+                    onclick="goToPage2()"
+                    class="w-full py-3.5 rounded-2xl bg-[#2c2825] hover:bg-[#3f3a36] active:scale-[0.98] text-white text-sm font-medium shadow-md transition-all flex items-center justify-center gap-1.5"
+                >
+                    <span>다음으로</span>
+                    <span>→</span>
+                </button>
+            </div>
+            <p class="text-center text-[11px] text-[#a69d95] mt-5 tracking-wider">
+                2026.12 · with 지현언니
+            </p>
+        </section>
+
+        <!-- ========================================
+             STEP 2: 사진 6장 업로드 페이지
+             ======================================== -->
+        <section id="page-2" class="w-full hidden animate-fade-up">
+            <div class="bg-white rounded-3xl border border-[#ece6df] warm-card p-5 sm:p-6">
+                <!-- Dynamic Header -->
+                <header class="text-center mb-6 pt-2">
+                    <p id="page2-header-line1" class="text-xs sm:text-sm text-[#7a7068] font-medium tracking-wide mb-1">
+                        2026 지현바라기‘s 덕질결산
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl font-black text-[#2c2825] tracking-tight">
+                        지현언니
+                    </h2>
+                </header>
+
+                <!-- 2x3 Photo Upload Grid -->
+                <div id="upload-grid" class="grid grid-cols-2 gap-x-3.5 gap-y-5 mb-7">
+                    <!-- Slots rendered by JS -->
+                </div>
+
+                <!-- Helper text -->
+                <p class="text-center text-[11px] text-[#9b928a] mb-5">
+                    각 칸을 눌러 사진첩에서 사진을 선택하세요. (<span id="uploaded-count">0</span>/6)
+                </p>
+
+                <!-- Navigation Buttons -->
+                <div class="flex items-center gap-2.5">
+                    <button
+                        onclick="goToPage1()"
+                        class="px-4 py-3.5 rounded-2xl bg-[#f5efe8] hover:bg-[#ebe3d9] active:scale-[0.98] text-[#5c534c] text-xs sm:text-sm font-medium transition shrink-0"
+                    >
+                        ← 닉네임 수정
+                    </button>
+                    <button
+                        onclick="goToPage3()"
+                        class="flex-1 py-3.5 rounded-2xl bg-[#2c2825] hover:bg-[#3f3a36] active:scale-[0.98] text-white text-xs sm:text-sm font-medium shadow-md transition flex items-center justify-center gap-1"
+                    >
+                        <span>결산 이미지 만들기</span>
+                        <span>✨</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             STEP 3: 완성 결과물 & 사진첩 저장 페이지
+             ======================================== -->
+        <section id="page-3" class="w-full hidden animate-fade-up">
+            <div class="bg-white rounded-3xl border border-[#ece6df] warm-card p-5 sm:p-6">
+                <!-- Title & Theme Toggle -->
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-sm font-bold text-[#2c2825]">결산 포스터 완성!</h2>
+                        <p class="text-[11px] text-[#8a817a]">원하는 프레임 색상을 골라 저장하세요.</p>
+                    </div>
+                    <!-- Theme Switcher: 화이트 / 크림 / 블랙 -->
+                    <div class="flex items-center gap-1 p-1 rounded-full bg-[#f5efe8] border border-[#e6dfd7]">
+                        <button
+                            type="button"
+                            onclick="setPosterTheme('white')"
+                            data-theme-btn="white"
+                            class="px-2.5 py-1 rounded-full text-[11px] font-medium transition bg-white text-[#2c2825] shadow-sm"
+                        >
+                            화이트
+                        </button>
+                        <button
+                            type="button"
+                            onclick="setPosterTheme('cream')"
+                            data-theme-btn="cream"
+                            class="px-2.5 py-1 rounded-full text-[11px] font-medium transition text-[#7a7068]"
+                        >
+                            크림
+                        </button>
+                        <button
+                            type="button"
+                            onclick="setPosterTheme('black')"
+                            data-theme-btn="black"
+                            class="px-2.5 py-1 rounded-full text-[11px] font-medium transition text-[#7a7068]"
+                        >
+                            블랙
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live High-Res Canvas Preview Container -->
+                <div class="w-full rounded-2xl overflow-hidden border border-[#e6dfd7] bg-[#f7f4f0] mb-5 shadow-inner">
+                    <img id="poster-preview-img" alt="2026 지현언니 덕질 결산 포스터" class="w-full h-auto block" />
+                </div>
+
+                <!-- Save Actions -->
+                <div class="space-y-2.5">
+                    <button
+                        id="save-btn"
+                        onclick="savePoster()"
+                        class="w-full py-3.5 rounded-2xl bg-[#2c2825] hover:bg-[#3f3a36] active:scale-[0.98] text-white text-sm font-medium shadow-md transition flex items-center justify-center gap-2"
+                    >
+                        <span>📥</span>
+                        <span>사진첩에 저장하기 (PNG)</span>
+                    </button>
+
+                    <button
+                        id="share-btn"
+                        onclick="sharePoster()"
+                        class="w-full py-3 rounded-2xl bg-[#f5efe8] hover:bg-[#ebe3d9] active:scale-[0.98] text-[#4a423b] text-xs font-medium transition hidden items-center justify-center gap-1.5"
+                    >
+                        <span>📤</span>
+                        <span>공유하기 / 이미지 저장</span>
+                    </button>
+
+                    <button
+                        onclick="goToPage2From3()"
+                        class="w-full py-3 rounded-2xl border border-[#e6dfd7] hover:bg-[#faf8f5] active:scale-[0.98] text-[#6f665f] text-xs font-medium transition"
+                    >
+                        ← 사진 다시 고르기
+                    </button>
+                </div>
+
+                <p class="text-center text-[11px] text-[#9b928a] mt-4">
+                    💡 모바일에서는 위 이미지를 길게 눌러 바로 사진첩에 저장할 수도 있어요!
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hidden High-Resolution Canvas (1080 x 1620 px) -->
+    <canvas id="export-canvas" width="1080" height="1620" class="hidden"></canvas>
+
+    <!-- Save Modal for iOS/Mobile Long-press Fallback -->
+    <div id="save-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-xs" onclick="closeSaveModal()"></div>
+        <div class="relative z-10 bg-white rounded-3xl p-5 max-w-sm w-full shadow-2xl animate-fade-up text-center">
+            <h3 class="font-bold text-base text-[#2c2825] mb-1">사진첩에 저장하기</h3>
+            <p class="text-xs text-[#7a7068] mb-3">
+                아래 완성된 이미지를 <b>길게 눌러</b><br>사진첩에 저장할 수 있어요!
+            </p>
+            <div class="rounded-xl overflow-hidden border border-[#e6dfd7] mb-4 max-h-[60vh] overflow-y-auto">
+                <img id="modal-poster-img" alt="결산 이미지" class="w-full h-auto block" />
+            </div>
+            <button
+                onclick="closeSaveModal()"
+                class="w-full py-3 rounded-2xl bg-[#2c2825] text-white text-sm font-medium"
+            >
+                닫기
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-[#2c2825] text-white text-xs font-medium shadow-lg z-50 transition-opacity duration-300 opacity-0 pointer-events-none">
+        알림
+    </div>
+
+    <script>
+        // 6 Categories exact labels & descriptions
+        const CATEGORIES = [
+            { id: 0, title: "올해의 헤메코", desc: "가장 완벽했던 헤어·메이크업·코디" },
+            { id: 1, title: "올해의 셀카", desc: "심장 멎게 한 레전드 셀카" },
+            { id: 2, title: "올해의 거울샷", desc: "분위기 넘치는 거울 셀카" },
+            { id: 3, title: "올해의 공연", desc: "잊을 수 없는 무대 위 순간" },
+            { id: 4, title: "올해의 남찍사", desc: "타인이 담아준 자연스러운 컷" },
+            { id: 5, title: "올해의 의인화", desc: "지현언니 그 자체인 찰떡 이미지" }
+        ];
+
+        // Poster theme palettes
+        const POSTER_THEMES = {
+            white: {
+                bg: '#FFFFFF',
+                border: '#ECE6DF',
+                textMain: '#22201E',
+                textSub: '#7A7068',
+                slotBg: '#F4F1ED',
+                slotIcon: '#C4BCB4',
+                footer: '#9B928A'
+            },
+            cream: {
+                bg: '#FAF5EC',
+                border: '#E8DEC8',
+                textMain: '#382F28',
+                textSub: '#847466',
+                slotBg: '#EFE7DA',
+                slotIcon: '#B9AA98',
+                footer: '#998878'
+            },
+            black: {
+                bg: '#181818',
+                border: '#2E2E2E',
+                textMain: '#F5F3F0',
+                textSub: '#A8A29E',
+                slotBg: '#262626',
+                slotIcon: '#525252',
+                footer: '#78716C'
+            }
+        };
+
+        // App State
+        let state = {
+            nickname: '',
+            photos: [null, null, null, null, null, null], // Array of DataURL strings
+            images: [null, null, null, null, null, null], // Loaded HTMLImageElement cache
+            theme: 'white'
+        };
+
+        let lastGeneratedDataUrl = '';
+        let toastTimer = null;
+
+        // Initialize Upload Grid on Page 2
+        function renderUploadGrid() {
+            const grid = document.getElementById('upload-grid');
+            grid.innerHTML = CATEGORIES.map((cat, idx) => {
+                const hasPhoto = Boolean(state.photos[idx]);
+                return `
+                    <div class="flex flex-col">
+                        <div class="relative photo-slot-ratio rounded-2xl overflow-hidden border ${hasPhoto ? 'border-[#d8cfc5]' : 'border-dashed border-[#d8cfc5]'} bg-[#faf8f5] group transition">
+                            <label for="file-input-${idx}" class="w-full h-full flex flex-col items-center justify-center cursor-pointer">
+                                ${hasPhoto ? `
+                                    <img src="${state.photos[idx]}" alt="${cat.title}" class="w-full h-full object-cover" />
+                                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition flex items-center justify-center">
+                                        <span class="opacity-0 group-hover:opacity-100 px-2.5 py-1 rounded-full bg-white/90 text-[#2c2825] text-[10px] font-medium shadow-sm transition">
+                                            변경하기
+                                        </span>
+                                    </div>
+                                ` : `
+                                    <div class="w-9 h-9 rounded-full bg-[#efe8e0] text-[#9b8c7e] flex items-center justify-center text-lg mb-1.5">
+                                        +
+                                    </div>
+                                    <span class="text-[11px] text-[#9b8c7e] font-medium">사진 선택</span>
+                                `}
+                            </label>
+                            <input
+                                type="file"
+                                id="file-input-${idx}"
+                                accept="image/*"
+                                onchange="handlePhotoUpload(event, ${idx})"
+                            />
+                            ${hasPhoto ? `
+                                <button
+                                    type="button"
+                                    onclick="clearPhoto(${idx})"
+                                    title="사진 삭제"
+                                    class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/55 hover:bg-black/75 text-white text-xs flex items-center justify-center transition"
+                                >
+                                    ✕
+                                </button>
+                            ` : ''}
+                        </div>
+                        <!-- Exact Label & Description below each slot -->
+                        <div class="mt-2 text-center px-0.5">
+                            <div class="text-xs font-bold text-[#2c2825]">${cat.title}</div>
+                            <div class="text-[10px] text-[#8a817a] leading-tight mt-0.5 break-keep">${cat.desc}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const count = state.photos.filter(Boolean).length;
+            document.getElementById('uploaded-count').textContent = count;
+        }
+
+        // Handle photo file selection
+        function handlePhotoUpload(event, index) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target.result;
+                const img = new Image();
+                img.onload = function () {
+                    state.photos[index] = dataUrl;
+                    state.images[index] = img;
+                    renderUploadGrid();
+                };
+                img.src = dataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Clear a selected photo
+        function clearPhoto(index) {
+            state.photos[index] = null;
+            state.images[index] = null;
+            renderUploadGrid();
+        }
+
+        // Navigation Functions
+        function showPage(pageNum) {
+            ['page-1', 'page-2', 'page-3'].forEach((id, i) => {
+                const el = document.getElementById(id);
+                if (i + 1 === pageNum) {
+                    el.classList.remove('hidden');
+                    // re-trigger animation
+                    el.classList.remove('animate-fade-up');
+                    void el.offsetWidth;
+                    el.classList.add('animate-fade-up');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToPage1() {
+            showPage(1);
+        }
+
+        function goToPage2() {
+            const input = document.getElementById('nickname-input');
+            const err = document.getElementById('nickname-error');
+            const val = input.value.trim();
+
+            if (!val) {
+                err.classList.remove('hidden');
+                input.classList.remove('animate-shake');
+                void input.offsetWidth;
+                input.classList.add('animate-shake');
+                input.focus();
+                return;
+            }
+
+            err.classList.add('hidden');
+            state.nickname = val;
+            document.getElementById('page2-header-line1').textContent = `2026 ${state.nickname}‘s 덕질결산`;
+            renderUploadGrid();
+            showPage(2);
+        }
+
+        function goToPage2From3() {
+            renderUploadGrid();
+            showPage(2);
+        }
+
+        function goToPage3() {
+            showPage(3);
+            generatePosterCanvas();
+
+            // Check Web Share API support for mobile sharing
+            const shareBtn = document.getElementById('share-btn');
+            if (navigator.canShare) {
+                shareBtn.classList.remove('hidden');
+                shareBtn.classList.add('flex');
+            }
+        }
+
+        // Theme toggle on Page 3
+        function setPosterTheme(themeKey) {
+            state.theme = themeKey;
+            document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+                const key = btn.getAttribute('data-theme-btn');
+                if (key === themeKey) {
+                    btn.className = "px-2.5 py-1 rounded-full text-[11px] font-medium transition bg-white text-[#2c2825] shadow-sm";
+                } else {
+                    btn.className = "px-2.5 py-1 rounded-full text-[11px] font-medium transition text-[#7a7068]";
+                }
+            });
+            generatePosterCanvas();
+        }
+
+        // Helper: rounded rectangle path
+        function drawRoundedRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        // Helper: draw image with object-fit: cover math
+        function drawCoverImage(ctx, img, x, y, w, h, radius) {
+            ctx.save();
+            drawRoundedRect(ctx, x, y, w, h, radius);
+            ctx.clip();
+
+            const imgRatio = img.width / img.height;
+            const slotRatio = w / h;
+            let drawW, drawH, offsetX, offsetY;
+
+            if (imgRatio > slotRatio) {
+                drawH = h;
+                drawW = img.width * (h / img.height);
+                offsetX = x - (drawW - w) / 2;
+                offsetY = y;
+            } else {
+                drawW = w;
+                drawH = img.height * (w / img.width);
+                offsetX = x;
+                offsetY = y - (drawH - h) / 2;
+            }
+
+            ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+            ctx.restore();
+        }
+
+        // Render high-res poster directly onto 1080x1620 canvas
+        async function generatePosterCanvas() {
+            // Ensure web fonts are loaded before drawing text
+            if (document.fonts && document.fonts.ready) {
+                await document.fonts.ready;
+            }
+
+            const canvas = document.getElementById('export-canvas');
+            const ctx = canvas.getContext('2d');
+            const W = 1080;
+            const H = 1620;
+            const t = POSTER_THEMES[state.theme];
+
+            // 1. Background
+            ctx.fillStyle = t.bg;
+            ctx.fillRect(0, 0, W, H);
+
+            // Subtle outer frame border
+            ctx.strokeStyle = t.border;
+            ctx.lineWidth = 4;
+            ctx.strokeRect(24, 24, W - 48, H - 48);
+
+            // 2. Header Text
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            ctx.fillStyle = t.textSub;
+            ctx.font = '500 30px "Noto Sans KR", sans-serif';
+            ctx.fillText(`2026 ${state.nickname}‘s 덕질결산`, W / 2, 92);
+
+            ctx.fillStyle = t.textMain;
+            ctx.font = '900 72px "Noto Sans KR", sans-serif';
+            ctx.fillText('지현언니', W / 2, 168);
+
+            // Thin divider line
+            ctx.strokeStyle = t.border;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(W / 2 - 40, 224);
+            ctx.lineTo(W / 2 + 40, 224);
+            ctx.stroke();
+
+            // 3. 2x3 Collage Grid
+            const marginX = 76;
+            const colGap = 36;
+            const rowGap = 62;
+            const slotW = (W - marginX * 2 - colGap) / 2; // 446px
+            const slotH = 338; // Clean balanced 2x3 proportion
+            const startY = 262;
+            const radius = 20;
+
+            for (let i = 0; i < 6; i++) {
+                const col = i % 2;
+                const row = Math.floor(i / 2);
+                const x = marginX + col * (slotW + colGap);
+                const y = startY + row * (slotH + rowGap);
+
+                const img = state.images[i];
+                if (img) {
+                    drawCoverImage(ctx, img, x, y, slotW, slotH, radius);
+                    // Subtle border around photo
+                    drawRoundedRect(ctx, x, y, slotW, slotH, radius);
+                    ctx.strokeStyle = t.border;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                } else {
+                    // Empty placeholder slot
+                    drawRoundedRect(ctx, x, y, slotW, slotH, radius);
+                    ctx.fillStyle = t.slotBg;
+                    ctx.fill();
+                    ctx.strokeStyle = t.border;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    ctx.fillStyle = t.slotIcon;
+                    ctx.font = '500 26px "Noto Sans KR", sans-serif';
+                    ctx.fillText('NO PHOTO', x + slotW / 2, y + slotH / 2);
+                }
+
+                // Category label under each photo
+                ctx.fillStyle = t.textMain;
+                ctx.font = '700 24px "Noto Sans KR", sans-serif';
+                ctx.fillText(CATEGORIES[i].title, x + slotW / 2, y + slotH + 30);
+            }
+
+            // 4. Footer
+            ctx.fillStyle = t.footer;
+            ctx.font = '400 24px "Noto Sans KR", sans-serif';
+            ctx.fillText('2026.12  ·  with 지현언니', W / 2, H - 72);
+
+            // Export DataURL for preview & download
+            lastGeneratedDataUrl = canvas.toDataURL('image/png', 1.0);
+            document.getElementById('poster-preview-img').src = lastGeneratedDataUrl;
+        }
+
+        // Save PNG to device / gallery
+        function savePoster() {
+            if (!lastGeneratedDataUrl) return;
+
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            if (isIOS) {
+                // iOS Safari handles long-press saving cleanly via modal
+                openSaveModal();
+                return;
+            }
+
+            const link = document.createElement('a');
+            const safeName = state.nickname.replace(/[^a-zA-Z0-9가-힣_-]/g, '');
+            link.download = `2026_${safeName}_지현언니_덕질결산.png`;
+            link.href = lastGeneratedDataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('결산 이미지가 저장되었어요! 📥');
+        }
+
+        // Web Share API for mobile native save/share sheet
+        async function sharePoster() {
+            if (!lastGeneratedDataUrl) return;
+            try {
+                const res = await fetch(lastGeneratedDataUrl);
+                const blob = await res.blob();
+                const safeName = state.nickname.replace(/[^a-zA-Z0-9가-힣_-]/g, '');
+                const file = new File([blob], `2026_${safeName}_지현언니_덕질결산.png`, { type: 'image/png' });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        title: '2026 지현언니 덕질 결산',
+                        files: [file]
+                    });
+                } else {
+                    openSaveModal();
+                }
+            } catch (err) {
+                // User cancelled or share unsupported
+            }
+        }
+
+        function openSaveModal() {
+            document.getElementById('modal-poster-img').src = lastGeneratedDataUrl;
+            const modal = document.getElementById('save-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSaveModal() {
+            const modal = document.getElementById('save-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2400);
+        }
+
+        // Allow pressing Enter on nickname input
+        document.getElementById('nickname-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                goToPage2();
+            }
+        });
+    </script>
+</body>
+</html>
